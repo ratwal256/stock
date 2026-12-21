@@ -1,0 +1,137 @@
+spring:
+  application:
+    name: "stock-service"
+
+  main:
+    allow-bean-definition-overriding: true
+    banner-mode: off
+
+  liquibase:
+    change-log: db-changelog.yml
+
+  datasource:
+    hikari:
+      maximum-pool-size: 1
+
+  config:
+    import: optional:configserver:http://localhost:8888
+
+  security:
+    issuers: https://login.microsoftonline.com/e8dcf6e6-3acc-4af9-9cb2-77f688cb688b/v2.0,
+      https://login.microsoftonline.com/85ee6553-7e86-411e-ac41-09c9374b3253/v2.0,
+      https://sts.windows.net/85ee6553-7e86-411e-ac41-09c9374b3253/
+
+  cloud:
+    azure:
+      compatibility-verifier:
+        enabled: false
+  mail:
+    default-encoding: UTF-8
+    host: 172.22.150.197
+    protocol: smtp
+    port: 25
+    config:
+      activate:
+        on-profile: local
+    mail_to: gausi@nuuday.dk
+    mail_from: gausi@nuuday.dk
+
+  kafka:
+    client-id: stock-service
+    template:
+      default-topic: stock
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: dk.nuuday.smrbo.events, dk.nuuday.smrbo.events.*
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+  jpa:
+    show-sql: false
+
+swagger:
+  application:
+    description: SMRBO iris service
+
+iris:
+  endpoint: http://localhost:${wiremock.server.port}/mockIris
+  update:
+    item:
+      details:
+        cron: "0 0 7 * * *" # Every day at 7:00
+
+shipping:
+  endpoint: http://localhost:${wiremock.server.port}/mockShipping
+
+postnord:
+  endpoint: http://localhost:${wiremock.server.port}/mockPostnord
+
+store:
+  endpoint: http://localhost:${wiremock.server.port}/mockStore
+
+frontend-notifier-service:
+  endpoint: http://localhost:${wiremock.server.port}/mockFrontendNotifierService
+
+atlas:
+  container-url: "http://localhost:${wiremock.server.port:8081}/mockAtlas"
+  sas-token: "dummy-sas-token"
+
+data-lake:
+  account-name: "test-account"
+  file-system-container: "test-container"
+  destination-path: "test-path"
+
+management:
+  tracing:
+    enabled: true
+    sampling:
+      probability: 0.0
+
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+logging:
+  pattern:
+    level: "%5p [%X{traceId:-},%X{spanId:-}]"
+
+return:
+  address:
+    warehouse_1:
+      name: "Nuuday A/S"
+      streets: "Datavej 10D"
+      postalCode: "5220"
+      city: "Odense SØ"
+      country: "DK"
+
+callback:
+  authentication:
+    "[localhost]":
+      url: http://localhost:${wiremock.server.port}/testtoken
+      parameters: >
+        {"username": "testuser", "password": "testpassword"}
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: development
+
+iris:
+  endpoint: https://smrbo-iris-service-dev.one-shop-backoffice.np-nuuazure.dk/
+
+shipping:
+  endpoint: https://smrbo-shipping-service-dev.one-shop-backoffice.np-nuuazure.dk/
+
+postNord:
+  endpoint: https://smrbo-postnord-service-dev.one-shop-backoffice.np-nuuazure.dk/

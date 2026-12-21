@@ -1,0 +1,119 @@
+[
+    {
+        "itemNumber": "601404",
+        "description": "iPhone 18",
+        "quantity": 1,
+        "itemsShipped": 0,
+        "itemsMissing": 1,
+        "requisitionNumber": 29500000,
+        "expectedDeliveryDate": "2023-10-10"
+    },
+    {
+        "itemNumber": "601898",
+        "description": "Gigaset Comfort 550",
+        "quantity": 2,
+        "itemsShipped": 0,
+        "itemsMissing": 2,
+        "requisitionNumber": 29500000,
+        "expectedDeliveryDate": "2023-10-10"
+    },
+    {
+        "itemNumber": "601899",
+        "description": "Gigaset Comfort 550 DUO",
+        "quantity": 2,
+        "itemsShipped": 0,
+        "itemsMissing": 2,
+        "requisitionNumber": 29500000,
+        "expectedDeliveryDate": "2023-10-10"
+    },
+    {
+        "itemNumber": "602010",
+        "description": "Yousee Streamerboks",
+        "quantity": 1,
+        "itemsShipped": 0,
+        "itemsMissing": 1,
+        "requisitionNumber": 29500000,
+        "expectedDeliveryDate": "2023-10-10"
+    },
+    {
+        "itemNumber": "602152",
+        "description": "iPhone 14 128GB Midnat",
+        "quantity": 3,
+        "itemsShipped": 0,
+        "itemsMissing": 3,
+        "requisitionNumber": 28100000,
+        "expectedDeliveryDate": "2023-08-25"
+    },
+    {
+        "itemNumber": "602703",
+        "description": "Samsung Z Flip 5 Gadget Case, transparent",
+        "quantity": 2,
+        "itemsShipped": 0,
+        "itemsMissing": 2,
+        "requisitionNumber": 29500000,
+        "expectedDeliveryDate": "2023-10-10"
+    },
+    {
+        "itemNumber": "602704",
+        "description": "Samsung Z Fold 5 Eco-leather C",
+        "quantity": 2,
+        "itemsShipped": 0,
+        "itemsMissing": 2,
+        "requisitionNumber": 29500000,
+        "expectedDeliveryDate": "2023-10-10"
+    },
+    {
+        "itemNumber": "602764",
+        "description": "Essentials Wall Charger PD 30W, USB-C, black",
+        "quantity": 2,
+        "itemsShipped": 0,
+        "itemsMissing": 2,
+        "requisitionNumber": 29500000,
+        "expectedDeliveryDate": "2023-10-10"
+    },
+    {
+        "itemNumber": "602884",
+        "description": "Apple iPhone 15 Silicone Case with MagSafe - Black",
+        "quantity": 2,
+        "itemsShipped": 0,
+        "itemsMissing": 2,
+        "requisitionNumber": 29500000,
+        "expectedDeliveryDate": "2023-10-10"
+    },
+    {
+        "itemNumber": "602886",
+        "description": "Apple iPhone 15 FineWoven Case with MagSafe - Black",
+        "quantity": 2,
+        "itemsShipped": 0,
+        "itemsMissing": 2,
+        "requisitionNumber": 29500000,
+        "expectedDeliveryDate": "2023-10-10"
+    },
+    {
+        "itemNumber": "603090",
+        "description": "Essentials iPhone 15 Pro Max recycled TPU back cover, black",
+        "quantity": 2,
+        "itemsShipped": 0,
+        "itemsMissing": 2,
+        "requisitionNumber": 29500000,
+        "expectedDeliveryDate": "2023-10-10"
+    },
+    {
+        "itemNumber": "603091",
+        "description": "Essentials iPhone 15 sand bursted back cover, black/grey",
+        "quantity": 2,
+        "itemsShipped": 0,
+        "itemsMissing": 2,
+        "requisitionNumber": 29500000,
+        "expectedDeliveryDate": "2023-10-10"
+    },
+    {
+        "itemNumber": "603220",
+        "description": "Acer Iconia M10 4/64 Androide",
+        "quantity": 1,
+        "itemsShipped": 0,
+        "itemsMissing": 1,
+        "requisitionNumber": 29500000,
+        "expectedDeliveryDate": "2023-10-10"
+    }
+]

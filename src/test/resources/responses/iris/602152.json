@@ -1,0 +1,22 @@
+{
+    "trackingId": "639084058782c33c1a530aa832d1e802",
+    "result": "SUCCESS",
+    "message": "Item found",
+    "irisStock": [
+        {
+            "itemNumber": "602152",
+            "description": "iPhone 14 128GB Midnat",
+            "itemCost": 5995,
+            "availableStockCount": 69,
+            "manufacturer": "APPLE DISTRIBUTION I",
+            "manufacturerItemNumber": "MPUF3QN/A",
+            "ean": "194253408161",
+            "nextOrderDate": "2023-03-01",
+            "nextOrderQuantity": 2800,
+            "availabilityDate": "2022-12-07",
+            "hasAllocation": true,
+            "hasSerialNumber": true,
+            "updatedAt": "2022-12-07T06:00:12.316033"
+        }
+    ]
+}

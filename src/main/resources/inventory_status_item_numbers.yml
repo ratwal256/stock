@@ -1,0 +1,36 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: create_inventory_status_item_numbers_table
+      author: mileg
+      changes:
+        - createTable:
+            tableName: inventory_status_item_numbers
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: inventory_status_id
+                  type: BIGINT
+              - column:
+                  name: item_number
+                  type: VARCHAR(10)
+                  constraints:
+                    nullable: false
+            foreignKeys:
+              - foreignKey:
+                  constraintName: fk_inventory_status_item_numbers_id
+                  referencedTableName: inventory_status
+                  referencedColumnNames: id
+                  baseColumnNames: inventory_status_id
+
+  - changeSet:
+      id: add_index_to_inventory_status_item_numbers
+      author: mileg
+      changes:
+        - createIndex:
+            indexName: idx_inventory_status_item_numbers_id
+            tableName: inventory_status_item_numbers
+            columns:
+              - column:
+                  name: inventory_status_id

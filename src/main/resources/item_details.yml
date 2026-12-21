@@ -1,0 +1,253 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1663927972628-1
+      author: alyn
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_item_details
+                  name: item_number
+                  type: VARCHAR(10)
+              - column:
+                  name: item_group
+                  type: varchar(50)
+              - column:
+                  name: image_url
+                  type: TEXT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: item_status
+                  type: varchar(50)
+              - column:
+                  name: planogram
+                  type: varchar(50)
+              - column:
+                  name: pre_sale
+                  type: BOOLEAN
+              - column:
+                  name: pre_order
+                  type: DATE
+              - column:
+                  name: estimated_delivery_date
+                  type: DATE
+              - column:
+                  name: pre_order_quantity
+                  type: INTEGER
+              - column:
+                  name: automatic_replenishment
+                  type: BOOLEAN
+              - column:
+                  name: back_order
+                  type: BOOLEAN
+              - column:
+                  name: manual_replenishment_allowed
+                  type: BOOLEAN
+              - column:
+                  name: cost_price
+                  type: FLOAT8
+              - column:
+                  name: replaces_item_number
+                  type: varchar(50)
+              - column:
+                  name: posting_information
+                  type: varchar(50)
+              - column:
+                  name: replaced_by_item_number
+                  type: varchar(50)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  name: last_modified_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+
+            tableName: item_details
+
+  - changeSet:
+      id: rename_item_status
+      author: anly
+      changes:
+        - renameColumn:
+            columnDataType: varchar(50)
+            newColumnName: assortment_status
+            oldColumnName: item_status
+            tableName: item_details
+
+  - changeSet:
+      id: add_description
+      author: alyn
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: ean
+                  type: VarChar(50)
+              - column:
+                  name: item_group_description
+                  type: VarChar(100)
+            tableName: item_details
+
+  - changeSet:
+      id: add_unit_serial_type
+      author: alyn
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: item_serial_type
+                  type: VarChar(50)
+            tableName: item_details
+
+  - changeSet:
+      id: add-index-item_group
+      author: mileg
+      changes:
+        - createIndex:
+            indexName: idx_item_details_group
+            tableName: item_details
+            columns:
+              - column:
+                  name: item_group
+
+  - changeSet:
+      id: add-index-assortment_status
+      author: mileg
+      changes:
+        - createIndex:
+            indexName: idx_item_details_assortment_status
+            tableName: item_details
+            columns:
+              - column:
+                  name: assortment_status
+
+  - changeSet:
+      id: add-index-description
+      author: mileg
+      changes:
+        - createIndex:
+            indexName: idx_item_details_description
+            tableName: item_details
+            columns:
+              - column:
+                  name: description
+
+  - changeSet:
+      id: add_manufacturer
+      author: mileg
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: manufacturer
+                  type: varchar(255)
+            tableName: item_details
+
+  - changeSet:
+      id: add_product_type
+      author: mileg
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: product_type
+                  type: varchar(60)
+            tableName: item_details
+
+  - changeSet:
+      id: product_life_cycle_1
+      author: gaurav
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: item_return_to
+                  type: VARCHAR(25)
+              - column:
+                  name: back_order_always_allow
+                  type: BOOLEAN
+              - column:
+                  name: back_order_max_count
+                  type: BIGINT
+              - column:
+                  name: back_order_reserve_count
+                  type: BIGINT
+              - column:
+                  name: back_order_from_date
+                  type: date
+              - column:
+                  name: back_order_to_date
+                  type: date
+            tableName: item_details
+
+  - changeSet:
+      id: remove-obsolete-columns
+      author: mileg
+      changes:
+        - dropColumn:
+            columns:
+              - column:
+                  name: pre_sale
+              - column:
+                  name: planogram
+              - column:
+                  name: pre_order
+              - column:
+                  name: back_order
+              - column:
+                  name: posting_information
+              - column:
+                  name: pre_order_quantity
+            tableName: item_details
+
+  - changeSet:
+      id: add-backorder-column
+      author: mileg
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: back_order_allow
+                  type: boolean
+            tableName: item_details
+
+  - changeSet:
+      id: add-ean2-column
+      author: mileg
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: ean2
+                  type: varchar(50)
+            tableName: item_details
+
+  - changeSet:
+      id: add-comment-column
+      author: jdsj
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: comment
+                  type: varchar(255)
+                  defaultValue: null
+            tableName: item_details
+  - changeSet:
+      id: add-preBackOrderDeliveryOption-column-new
+      author: gausi
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: pre_back_order_delivery_option
+                  type: varchar(255)
+                  defaultValue: null
+            tableName: item_details

@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: expired-reservations
+spec:
+  schedule: "@hourly"
+  timeZone: "Europe/Copenhagen"
+  concurrencyPolicy: Forbid
+  failedJobsHistoryLimit: 1
+  successfulJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 3
+      template:
+        spec:
+          containers:
+            - name: expired-reservations
+              image: curlimages/curl:8.3.0
+              args:
+                - /bin/sh
+                - -ec
+                - "curl -X POST  \"http://{{ template "fullname" . }}:8080/v1/jobs/delete-expired-soft-reservations\""
+          restartPolicy: Never

@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-store-item-value-table
+      author: mil
+      changes:
+        - createTable:
+            tableName: store_item_value
+            columns:
+              - column:
+                  name: item_number
+                  type: varchar(10)
+                  constraints:
+                    primaryKey: true
+                    foreignKey:
+                      referenceTable: item_details
+                      referenceColumn: item_number
+              - column:
+                  name: store_id
+                  type: integer
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: average_cost_price
+                  type: FLOAT8
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITHOUT TIME ZONE

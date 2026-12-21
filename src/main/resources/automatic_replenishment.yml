@@ -1,0 +1,76 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-table-automatic_replenishment
+      author: mileg
+      changes:
+        - createTable:
+            tableName: automatic_replenishment
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_automatic_replenishment
+                  name: item_number
+                  type: VARCHAR(10)
+              - column:
+                  name: distribution_key_id
+                  type: bigint
+              - column:
+                  constraints:
+                    nullable: false
+                  name: default_minimum_stock
+                  type: integer
+              - column:
+                  name: high_usage_minimum_stock
+                  type: integer
+              - column:
+                  name: medium_usage_minimum_stock
+                  type: integer
+              - column:
+                  name: low_usage_minimum_stock
+                  type: integer
+              - column:
+                  constraints:
+                    nullable: false
+                  name: default_automatic_adjustment
+                  type: boolean
+              - column:
+                  name: high_usage_automatic_adjustment
+                  type: boolean
+              - column:
+                  name: medium_usage_automatic_adjustment
+                  type: boolean
+              - column:
+                  name: low_usage_automatic_adjustment
+                  type: boolean
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  name: created_by
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_by
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: add-foreign-key-to-item-detail
+      author: mileg
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: item_number
+            baseTableName: automatic_replenishment
+            constraintName: automatic_replenishment_item_number_fk
+            referencedColumnNames: item_number
+            referencedTableName: item_details
+            validate: true

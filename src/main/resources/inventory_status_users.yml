@@ -1,0 +1,36 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: create_inventory_status_users_table
+      author: mileg
+      changes:
+        - createTable:
+            tableName: inventory_status_users
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: inventory_status_id
+                  type: BIGINT
+              - column:
+                  name: userid
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+            foreignKeys:
+              - foreignKey:
+                  constraintName: fk_inventory_status_users_id
+                  referencedTableName: inventory_status
+                  referencedColumnNames: id
+                  baseColumnNames: inventory_status_id
+
+  - changeSet:
+      id: add_index_to_inventory_status_users
+      author: mileg
+      changes:
+        - createIndex:
+            indexName: idx_inventory_status_users_id
+            tableName: inventory_status_users
+            columns:
+              - column:
+                  name: inventory_status_id

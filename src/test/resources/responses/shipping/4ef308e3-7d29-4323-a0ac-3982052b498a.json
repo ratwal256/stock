@@ -1,0 +1,29 @@
+{
+    "trackingId": "647f1751c9207c00ba0d7c7187e7644e",
+    "result": "SUCCESS",
+    "message": "Success",
+    "storePickupShipments": [
+        {
+            "shipmentReference": "3cc39918-b8e5-4317-9ef5-5f6ed6fb4ea2",
+            "storeId": 7859,
+            "rootReference": "4ef308e3-7d29-4323-a0ac-3982052b498a",
+            "customerName": "John Doe",
+            "items": [
+                {
+                    "itemNumber": "600681",
+                    "reference": "56107825-2cee-4b2a-a8b8-3dd2caf4aeb9",
+                    "quantity": 1,
+                    "status": "CREATED",
+                    "createdAt": "2023-06-01T15:04:21.675191",
+                    "updatedAt": "2023-06-01T15:04:21.675191"
+                }
+            ],
+            "createdAt": "2023-06-01T15:04:21.656175",
+            "updatedAt": "2023-06-01T15:04:21.656175"
+        }
+    ],
+    "pageNumber": 0,
+    "pageSize": 1,
+    "totalNumberOfPages": 1,
+    "totalNumberOfItems": 1
+}

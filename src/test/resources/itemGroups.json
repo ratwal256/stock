@@ -1,0 +1,170 @@
+[
+    {
+        "itemGroup": "RA01",
+        "description": "Terminaler Nokia"
+    },
+    {
+        "itemGroup": "RA02",
+        "description": "Terminaler Sony Ericsson"
+    },
+    {
+        "itemGroup": "RA03",
+        "description": "Terminaler Samsung"
+    },
+    {
+        "itemGroup": "RA08",
+        "description": "Terminaler Doro"
+    },
+    {
+        "itemGroup": "RA09",
+        "description": "Terminaler Apple"
+    },
+    {
+        "itemGroup": "RA18",
+        "description": "Terminaler Huawei"
+    },
+    {
+        "itemGroup": "RA19",
+        "description": "Terminaler Emporia"
+    },
+    {
+        "itemGroup": "RA22",
+        "description": "Terminaler Motorola"
+    },
+    {
+        "itemGroup": "RA24",
+        "description": "Terminaler Xiaomi"
+    },
+    {
+        "itemGroup": "RB01",
+        "description": "MBB Huawei"
+    },
+    {
+        "itemGroup": "RB03",
+        "description": "MBB Zyxel"
+    },
+    {
+        "itemGroup": "AA10",
+        "description": "Fastnet telefon og trådløs"
+    },
+    {
+        "itemGroup": "AA11",
+        "description": "Fastnet tilbehør"
+    },
+    {
+        "itemGroup": "AJ22",
+        "description": "Mobiltilbehør - Ure Bluetooth"
+    },
+    {
+        "itemGroup": "AJ21",
+        "description": "Mobiltilbehør - Ure med eSim"
+    },
+    {
+        "itemGroup": "AJ23",
+        "description": "Mobiltilbehør - Mobil tilbehør Diverse"
+    },
+    {
+        "itemGroup": "AJ24",
+        "description": "Mobiltilbehør - Bluetooth headsets"
+    },
+    {
+        "itemGroup": "AJ25",
+        "description": "Mobiltilbehør - Trådede headsets"
+    },
+    {
+        "itemGroup": "AJ26",
+        "description": "Mobiltilbehør - Tasker"
+    },
+    {
+        "itemGroup": "AJ20",
+        "description": "Mobiltilbehør - Covers"
+    },
+    {
+        "itemGroup": "AJ27",
+        "description": "Mobiltilbehør - kabler"
+    },
+    {
+        "itemGroup": "AJ28",
+        "description": "Mobiltilbehør - Lader"
+    },
+    {
+        "itemGroup": "AJ29",
+        "description": "Mobiltilbehør - Højttalere"
+    },
+    {
+        "itemGroup": "AJ30",
+        "description": "Mobiltilbehør - Powerbank"
+    },
+    {
+        "itemGroup": "AJ31",
+        "description": "Mobiltilbehør - Bil holdere"
+    },
+    {
+        "itemGroup": "AJ32",
+        "description": "Mobiltilbehør - Skærmbeskyttelse"
+    },
+    {
+        "itemGroup": "AJ33",
+        "description": "Tablet tilbehør - Tablet tilbehør Diverse"
+    },
+    {
+        "itemGroup": "AJ34",
+        "description": "Tablet - Apple"
+    },
+    {
+        "itemGroup": "AJ35",
+        "description": "Tablet - Lenovo"
+    },
+    {
+        "itemGroup": "AJ36",
+        "description": "Tablet - Samsung"
+    },
+    {
+        "itemGroup": "AJ37",
+        "description": "Tablet - Huawai"
+    },
+    {
+        "itemGroup": "AM35",
+        "description": "Modem og tilbehør"
+    },
+    {
+        "itemGroup": "AM37",
+        "description": "TV tilbehør - Diverse"
+    },
+    {
+        "itemGroup": "AM38",
+        "description": "TV Tilbehør - Kabler"
+    },
+    {
+        "itemGroup": "AM39",
+        "description": "YouSee Diverse"
+    },
+    {
+        "itemGroup": "AM46",
+        "description": "Tilgift"
+    },
+    {
+        "itemGroup": "AM49",
+        "description": "Elektronik"
+    },
+    {
+        "itemGroup": "AN15",
+        "description": "Batterier"
+    },
+    {
+        "itemGroup": "RA27",
+        "description": "Bordtlf. med Sim"
+    },
+    {
+        "itemGroup": "AM42",
+        "description": "Bærbare PC"
+    },
+    {
+        "itemGroup": "AM43",
+        "description": "Skærme"
+    },
+    {
+        "itemGroup": "AM47",
+        "description": "Tilbehør bærbar PC'er"
+    }
+]

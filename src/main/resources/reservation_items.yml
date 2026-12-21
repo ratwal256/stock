@@ -1,0 +1,149 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1663927972627-1
+      author: mileg
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_reservation_items
+                  name: id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_reservation_id
+                    references: reservations(id)
+                  name: reservation_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: sku
+                  type: varchar(50)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  constraints:
+                    nullable: false
+                  name: updated_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+            tableName: reservation_items
+
+  - changeSet:
+      id: 1663927972627-2
+      author: mileg
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: quantity
+                  type: integer
+              - column:
+                  constraints:
+                    nullable: false
+                  name: reservation_type
+                  type: varchar(10)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: reference
+                  type: varchar(36)
+              - column:
+                  constraints:
+                    nullable: true
+                  name: warehouse_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: true
+                  name: store_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: true
+                  name: expire_time
+                  type: TIMESTAMP WITHOUT TIME ZONE
+            tableName: reservation_items
+
+  - changeSet:
+      id: 1663927972628-3
+      author: mileg
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: warehouse_id
+            indexName: idx_reservation_items_warehouse_id
+            tableName: reservation_items
+
+  - changeSet:
+      id: 1663927972628-4
+      author: mileg
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: store_id
+            indexName: idx_reservation_items_store_id
+            tableName: reservation_items
+
+  - changeSet:
+      id: 1663927972628-5
+      author: mileg
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: expire_time
+            indexName: idx_reservation_items_expire_time
+            tableName: reservation_items
+
+  - changeSet:
+      id: 1663927972628-6
+      author: mileg
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: reference
+            indexName: idx_reservation_items_reference
+            tableName: reservation_items
+
+  - changeSet:
+      id: 1663927972628-7
+      author: mileg
+      changes:
+        - renameColumn:
+            oldColumnName: sku
+            newColumnName: item_number
+            tableName: reservation_items
+
+  - changeSet:
+      id: 1663927972628-8
+      author: mileg
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: item_number
+            indexName: idx_reservation_items_item_number
+            tableName: reservation_items
+  - changeSet:
+      id: new-column-added
+      author: m104695
+      changes:
+        - addColumn:
+            tableName: reservation_items
+            columns:
+              name: outlet_sale
+              type: VARCHAR(5)

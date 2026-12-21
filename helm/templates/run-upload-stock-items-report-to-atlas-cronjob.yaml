@@ -1,0 +1,36 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: upload-stock-items-report-to-atlas
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    application_service: "{{ .Values.team.name }}"
+    spoc: "{{ .Values.team.spoc }}"
+spec:
+  schedule: "45 2 * * *"
+  timeZone: "Europe/Copenhagen"
+  suspend: false
+  concurrencyPolicy: Forbid
+  failedJobsHistoryLimit: 1
+  successfulJobsHistoryLimit: 3
+  jobTemplate:
+    metadata:
+      annotations:
+        application_service: "{{ .Values.team.name }}"
+        spoc: "{{ .Values.team.spoc }}"
+    spec:
+      backoffLimit: 3
+      template:
+        metadata:
+          annotations:
+            application_service: "{{ .Values.team.name }}"
+            spoc: "{{ .Values.team.spoc }}"
+        spec:
+          containers:
+            - name: upload-stock-items-report-to-atlas
+              image: curlimages/curl:8.3.0
+              args:
+                - /bin/sh
+                - -ec
+                - 'curl --fail --show-error --silent -X POST "http://{{ template "fullname" . }}:8080/v1/jobs/upload-stock-items-report-to-Atlas"'
+          restartPolicy: Never

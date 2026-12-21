@@ -1,0 +1,20 @@
+{
+    "trackingId": "638f38dc72c84f453ae3e63d60401b8b",
+    "result": "SUCCESS",
+    "message": "Item found",
+    "irisStock": [
+        {
+            "itemNumber": "338017",
+            "description": "Bonrulle, Q-Matic nummersystem",
+            "itemCost": 107.79,
+            "availableStockCount": 98,
+            "manufacturer": "Q-MATIC DANMARK",
+            "manufacturerItemNumber": "10900095",
+            "ean": "",
+            "availabilityDate": "2022-12-06",
+            "hasAllocation": false,
+            "hasSerialNumber": false,
+            "updatedAt": "2022-12-06T06:00:16.3254"
+        }
+    ]
+}

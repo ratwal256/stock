@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1663927972629-1
+      author: alyn
+      changes:
+        - createTable:
+            tableName: item_groups
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_item_groups
+                  name: item_group
+                  type: VARCHAR(10)
+  - changeSet:
+      id: add_item_group_description
+      author: alyn
+      changes:
+        - addColumn:
+            tableName: item_groups
+            columns:
+              - column:
+                  name: description
+                  type: VARCHAR(100)

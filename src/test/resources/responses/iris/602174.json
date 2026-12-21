@@ -1,0 +1,20 @@
+{
+    "trackingId": "de600519e684ea4f",
+    "result": "SUCCESS",
+    "message": "Item found",
+    "irisStock": [
+        {
+            "itemNumber": "602174",
+            "description": "iPhone 14 Plus 256GB Lilla",
+            "itemCost": 7449,
+            "availableStockCount": 8,
+            "manufacturer": "APPLE DISTRIBUTION I",
+            "manufacturerItemNumber": "MQ563QN/A",
+            "ean": "194253374992",
+            "availabilityDate": "2022-12-04",
+            "hasAllocation": true,
+            "hasSerialNumber": true,
+            "updatedAt": "2022-11-21T10:00:08.285701"
+        }
+    ]
+}

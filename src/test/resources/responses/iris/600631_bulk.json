@@ -1,0 +1,11 @@
+{
+    "trackingId": "67005a35c2ecbcf6",
+    "result": "SUCCESS",
+    "message": "Successfully found matching items.",
+    "availableInStock": [
+        {
+            "itemNumber": "600631",
+            "availableStockCount": 110
+        }
+    ]
+}

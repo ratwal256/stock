@@ -1,0 +1,20 @@
+{
+    "trackingId": "644b8c97452b8dbd9a24bf14412b4881",
+    "result": "SUCCESS",
+    "message": "Item found",
+    "irisStock": [
+        {
+            "itemNumber": "351299",
+            "description": "Huawei E-5785 4G MBB router Cat-6 Klargjort",
+            "itemCost": 43.66,
+            "availableStockCount": 0,
+            "manufacturer": "",
+            "manufacturerItemNumber": "ikke kendt",
+            "ean": "5707241102177",
+            "availabilityDate": "2023-04-28",
+            "hasAllocation": true,
+            "hasSerialNumber": true,
+            "updatedAt": "2023-04-28T09:00:13.805101"
+        }
+    ]
+}

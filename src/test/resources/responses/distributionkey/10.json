@@ -1,0 +1,51 @@
+{
+    "trackingId": "651fd4590db63d0524a7ede3a62e0361",
+    "result": "SUCCESS",
+    "distributionKeyResponses": [
+        {
+            "id": 10,
+            "type": "WEEK",
+            "name": "iPhone 16 Pro fordeling",
+            "createdAt": "2023-08-02T16:29:17.550704",
+            "createdBy": "system",
+            "updatedAt": "2023-08-03T15:22:00.814838",
+            "updatedBy": "system",
+            "note": "Data collected from Power BI.",
+            "distributionKeyValues": [
+                {
+                    "key": "MONDAY",
+                    "value": 1
+                },
+                {
+                    "key": "TUESDAY",
+                    "value": 2
+                },
+                {
+                    "key": "WEDNESDAY",
+                    "value": 3.32
+                },
+                {
+                    "key": "THURSDAY",
+                    "value": 4
+                },
+                {
+                    "key": "FRIDAY",
+                    "value": 5
+                },
+                {
+                    "key": "SATURDAY",
+                    "value": 6
+                },
+                {
+                    "key": "SUNDAY",
+                    "value": 7
+                }
+            ]
+        }
+    ],
+    "pageNumber": 1,
+    "pageSize": 1,
+    "totalNumberOfPages": 1,
+    "totalNumberOfItems": 1,
+    "lastPage": true
+}

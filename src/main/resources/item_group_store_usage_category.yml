@@ -1,0 +1,54 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-item_group_store_usage_category-table
+      author: mil
+      changes:
+        - createTable:
+            tableName: item_group_store_usage_category
+            columns:
+              - column:
+                  name: item_group
+                  type: varchar(10)
+                  constraints:
+                    primaryKey: true
+                    foreignKey:
+                      referenceTable: item_groups
+                      referenceColumn: item_group
+              - column:
+                  name: store_id
+                  type: integer
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: usage_category
+                  type: varchar(25)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_by
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_by
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+
+  - changeSet:
+      id: add-foreign-key-to-item_group_store_usage_category
+      author: mileg
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: item_group
+            baseTableName: item_group_store_usage_category
+            constraintName: item_group_store_usage_category_item_group_fk
+            referencedColumnNames: item_group
+            referencedTableName: item_groups
+            validate: true

@@ -1,0 +1,20 @@
+{
+    "trackingId": "63b56419d2a1537926148d087561ba4b",
+    "result": "SUCCESS",
+    "message": "Item found",
+    "irisStock": [
+        {
+            "itemNumber": "348180",
+            "description": "YouSee TV fjernbetjening 2297-1062 (MSTV)",
+            "itemCost": 48.15,
+            "availableStockCount": 2810,
+            "manufacturer": "RUWIDO AUSTRIA GMBH",
+            "manufacturerItemNumber": "2297-1062",
+            "ean": "5707241101484",
+            "availabilityDate": "2023-01-04",
+            "hasAllocation": false,
+            "hasSerialNumber": false,
+            "updatedAt": "2023-01-04T06:00:14.648378"
+        }
+    ]
+}

@@ -1,0 +1,121 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1663927972628-1
+      author: mileg
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_reservations
+                  name: id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: reservation_type
+                  type: varchar(10)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: reference
+                  type: TEXT
+              - column:
+                  constraints:
+                    nullable: true
+                  name: warehouse_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: true
+                  name: store_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: true
+                  name: expire_time
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  constraints:
+                    nullable: false
+                  name: updated_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+            tableName: reservations
+
+  - changeSet:
+      id: 1663927972628-2
+      author: mileg
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: warehouse_id
+            indexName: idx_reservations_warehouse_id
+            tableName: reservations
+
+  - changeSet:
+      id: 1663927972628-3
+      author: mileg
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: store_id
+            indexName: idx_reservations_store_id
+            tableName: reservations
+
+  - changeSet:
+      id: 1663927972628-4
+      author: mileg
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: expire_time
+            indexName: idx_reservations_expire_time
+            tableName: reservations
+
+  - changeSet:
+      id: 1663927972628-5
+      author: mileg
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: reference
+            indexName: idx_reservations_reference
+            tableName: reservations
+
+  - changeSet:
+      id: 1663927972628-6
+      author: mileg
+      changes:
+        - dropColumn:
+            columns:
+              - column:
+                  name: reservation_type
+              - column:
+                  name: warehouse_id
+              - column:
+                  name: store_id
+              - column:
+                  name: expire_time
+            tableName: reservations
+
+  - changeSet:
+      id: new-column-added-update
+      author: m107566
+      changes:
+        - addColumn:
+            tableName: reservations
+            columns:
+              name: quote_number
+              type: VARCHAR(100)

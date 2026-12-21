@@ -1,0 +1,494 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "description": "SMRBO accounting service",
+        "title": "accounting-service",
+        "version": "1.0.0-20250106125225-86"
+    },
+    "servers": [
+        {
+            "url": "https://accounting-service-dev.smrbo.np-nuuazure.dk",
+            "description": "Generated server url"
+        }
+    ],
+    "paths": {
+        "/v1/accounting/aggregate-report": {
+            "get": {
+                "operationId": "getAggregatedTextReportFromStartDateToEndDate",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "startDate",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "endDate",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "Azure_AD": [],
+                        "bearerAuth": []
+                    }
+                ],
+                "summary": "Get aggregated report file from starting date to ending date.",
+                "tags": [
+                    "TransactionDetail"
+                ]
+            }
+        },
+        "/v1/accounting/company-number-from-financial-code/{financialCode}": {
+            "get": {
+                "description": "Get the company number from a financial code",
+                "operationId": "getCompanyNumberFromFinancialCode",
+                "parameters": [
+                    {
+                        "description": "The financial code (AO number)",
+                        "example": 8220,
+                        "in": "path",
+                        "name": "financialCode",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "Azure_AD": [],
+                        "bearerAuth": []
+                    }
+                ],
+                "tags": [
+                    "AccountingInfo"
+                ]
+            }
+        },
+        "/v1/accounting/report-by-type": {
+            "get": {
+                "operationId": "getTextFinanceReportByType",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "ReportType",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "TODAY",
+                                "YESTERDAY"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "Azure_AD": [],
+                        "bearerAuth": []
+                    }
+                ],
+                "summary": "Get Report text by type.",
+                "tags": [
+                    "TransactionDetail"
+                ]
+            }
+        },
+        "/v1/accounting/upload-aggregated-report": {
+            "get": {
+                "operationId": "uploadAggregatedReport",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "startDate",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "endDate",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "Azure_AD": [],
+                        "bearerAuth": []
+                    }
+                ],
+                "summary": "Upload aggregated file to KØS. Used for testing purposes.",
+                "tags": [
+                    "TransactionDetail"
+                ]
+            }
+        },
+        "/v1/data-lake/upload-stock-item-data-to-data-lake": {
+            "post": {
+                "description": "Upload stock item base data to DataLake",
+                "operationId": "uploadItemDataToDataLake",
+                "parameters": [
+                    {
+                        "description": "Optional store id to upload data for",
+                        "in": "query",
+                        "name": "storeId",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "Azure_AD": [],
+                        "bearerAuth": []
+                    }
+                ],
+                "tags": [
+                    "DataLakeController"
+                ]
+            }
+        },
+        "/v1/jobs/export-finance-report-today-ftp": {
+            "post": {
+                "description": "Export today's finance report to SFTP",
+                "operationId": "exportTodayReport",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "Azure_AD": [],
+                        "bearerAuth": []
+                    }
+                ],
+                "tags": [
+                    "Jobs"
+                ]
+            }
+        },
+        "/v1/jobs/export-finance-report-yesterday-ftp": {
+            "post": {
+                "description": "Export yesterday's finance report to SFTP",
+                "operationId": "exportYesterdayReport",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "Azure_AD": [],
+                        "bearerAuth": []
+                    }
+                ],
+                "tags": [
+                    "Jobs"
+                ]
+            }
+        },
+        "/v1/jobs/import-account-list-from-ftp": {
+            "post": {
+                "description": "Import CSV file from FTP and update database",
+                "operationId": "importAccountList",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "Azure_AD": [],
+                        "bearerAuth": []
+                    }
+                ],
+                "tags": [
+                    "Jobs"
+                ]
+            }
+        },
+        "/v1/jobs/upload-financial-transaction-details-to-data-lake": {
+            "post": {
+                "description": "Upload financial transaction details to DataLake",
+                "operationId": "uploadFinancialTransactionDetails",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "Azure_AD": [],
+                        "bearerAuth": []
+                    }
+                ],
+                "tags": [
+                    "Jobs"
+                ]
+            }
+        },
+        "/v1/jobs/upload-stock-reporting-events-to-data-lake": {
+            "post": {
+                "description": "Upload stock reporting events to DataLake",
+                "operationId": "uploadStockReportingEvents",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "Azure_AD": [],
+                        "bearerAuth": []
+                    }
+                ],
+                "tags": [
+                    "Jobs"
+                ]
+            }
+        },
+        "/v1/missing-event/add-stock-reporting-event": {
+            "post": {
+                "description": "insert Missing Stock Reporting Event to stockReportingEvent table",
+                "operationId": "insertMissingStockReportingEvent",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MissingStockItemEventList"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        },
+                        "description": "Successful request"
+                    },
+                    "400": {
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Invalid request"
+                    },
+                    "500": {
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "Azure_AD": [],
+                        "bearerAuth": []
+                    }
+                ],
+                "tags": [
+                    "MissingEventController"
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ErrorResponse": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "description": "A more detailed error message if result is not SUCCESS"
+                    },
+                    "result": {
+                        "type": "string",
+                        "description": "If result is INPUT_ERROR or INTERNAL_ERROR the message property will contain details about the error.",
+                        "enum": [
+                            "SUCCESS",
+                            "INPUT_ERROR",
+                            "INTERNAL_ERROR"
+                        ]
+                    },
+                    "trackingId": {
+                        "type": "string",
+                        "description": "Internal tracking id that can be used to identify the request in Grafana"
+                    }
+                },
+                "required": [
+                    "message",
+                    "result"
+                ]
+            },
+            "MissingStockItemEvent": {
+                "type": "object",
+                "properties": {
+                    "event": {
+                        "type": "string"
+                    },
+                    "eventDetailKey1": {
+                        "type": "string"
+                    },
+                    "eventDetailKey2": {
+                        "type": "string"
+                    },
+                    "eventDetailValue1": {
+                        "type": "string"
+                    },
+                    "eventDetailValue2": {
+                        "type": "string"
+                    },
+                    "eventInitiator": {
+                        "type": "string"
+                    },
+                    "eventTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "exportedTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "financialImpact": {
+                        "type": "number"
+                    },
+                    "itemDetailKey": {
+                        "type": "string"
+                    },
+                    "itemDetailValue": {
+                        "type": "string"
+                    },
+                    "itemNumber": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "stockItemId": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "storeId": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "transactionIdentification": {
+                        "type": "string"
+                    }
+                }
+            },
+            "MissingStockItemEventList": {
+                "type": "object",
+                "description": "List of stock missing events",
+                "properties": {
+                    "missingStockItemEvent": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/MissingStockItemEvent"
+                        }
+                    }
+                }
+            }
+        },
+        "securitySchemes": {
+            "Azure_AD": {
+                "flows": {
+                    "implicit": {
+                        "authorizationUrl": "https://login.microsoftonline.com/e8dcf6e6-3acc-4af9-9cb2-77f688cb688b/oauth2/v2.0/authorize/",
+                        "scopes": {
+
+                        }
+                    }
+                },
+                "type": "oauth2"
+            },
+            "bearerAuth": {
+                "bearerFormat": "JWT",
+                "scheme": "bearer",
+                "type": "http"
+            }
+        }
+    }
+}

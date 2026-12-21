@@ -1,0 +1,63 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-automatic-replenishment-store-table
+      author: mil
+      changes:
+        - createTable:
+            tableName: automatic_replenishment_store
+            columns:
+              - column:
+                  name: item_number
+                  type: varchar(10)
+                  constraints:
+                    primaryKey: true
+                    foreignKey:
+                      referenceTable: automatic_replenishment
+                      referenceColumn: item_number
+              - column:
+                  name: store_id
+                  type: integer
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: minimum_stock
+                  type: integer
+              - column:
+                  name: automatic_adjustment
+                  type: boolean
+              - column:
+                  name: usage_category
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: average_weekly_usage
+                  type: integer
+              - column:
+                  name: created_by
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_by
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+
+  - changeSet:
+      id: add-foreign-key-to-automatic_replenishment
+      author: mileg
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: item_number
+            baseTableName: automatic_replenishment_store
+            constraintName: automatic_replenishment_store_item_number_fk
+            referencedColumnNames: item_number
+            referencedTableName: automatic_replenishment
+            validate: true

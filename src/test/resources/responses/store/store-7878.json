@@ -1,0 +1,75 @@
+{
+    "result": "SUCCESS",
+    "message": "Record found.",
+    "stores": [
+        {
+            "aoId": 7878,
+            "name": "YouSee Roskilde",
+            "description": "Dawn test butik tegl.",
+            "email": "sbje@nuuday.dk",
+            "phone": "40307320",
+            "startDate": "2022-10-27",
+            "endDate": "2029-10-27",
+            "geoblock": "",
+            "latitude": 55.654369,
+            "longitude": 12.543528,
+            "onlineStreetViewLink": "",
+            "address1": "Teglholmsgade 1",
+            "address2": "L-041-39",
+            "city": "Københavs SVV",
+            "postal": "2450",
+            "irisServiceId": 11007,
+            "irisLocationId": 2009,
+            "openingHours": {
+                "SATURDAY": {
+                    "id": 48,
+                    "weekday": "SATURDAY",
+                    "openTime": "10:00",
+                    "closeTime": "15:00",
+                    "closed": false
+                },
+                "THURSDAY": {
+                    "id": 46,
+                    "weekday": "THURSDAY",
+                    "openTime": "10:00",
+                    "closeTime": "17:30",
+                    "closed": false
+                },
+                "FRIDAY": {
+                    "id": 47,
+                    "weekday": "FRIDAY",
+                    "openTime": "10:00",
+                    "closeTime": "17:30",
+                    "closed": false
+                },
+                "WEDNESDAY": {
+                    "id": 45,
+                    "weekday": "WEDNESDAY",
+                    "openTime": "10:00",
+                    "closeTime": "17:30",
+                    "closed": false
+                },
+                "TUESDAY": {
+                    "id": 44,
+                    "weekday": "TUESDAY",
+                    "openTime": "10:00",
+                    "closeTime": "17:30",
+                    "closed": false
+                },
+                "MONDAY": {
+                    "id": 1,
+                    "weekday": "MONDAY",
+                    "openTime": "10:00",
+                    "closeTime": "17:30",
+                    "closed": false
+                },
+                "SUNDAY": {
+                    "id": 49,
+                    "weekday": "SUNDAY",
+                    "closed": true
+                }
+            },
+            "nonStandardOpeningHours": []
+        }
+    ]
+}

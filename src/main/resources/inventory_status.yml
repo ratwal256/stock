@@ -1,0 +1,54 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-inventory-status-table
+      author: mileg
+      changes:
+        - createTable:
+            tableName: inventory_status
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: store_id
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status_type
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_by
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: notes
+                  type: TEXT
+                  constraints:
+                    nullable: true
+
+  - changeSet:
+      id: create-inventory-status-sequence
+      author: mileg
+      changes:
+        - createSequence:
+            sequenceName: inventory_status_id_seq
+            startValue: 1
+            incrementBy: 1
+            minValue: 1

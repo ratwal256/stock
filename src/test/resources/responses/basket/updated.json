@@ -1,0 +1,27 @@
+{
+    "trackingId": "654bcb87a14fc3342c635eff921ed8f0",
+    "result": "SUCCESS",
+    "message": "Basked updated",
+    "basket": {
+        "id": 360,
+        "status": "OPEN",
+        "storeId": 7859,
+        "orderTime": "2023-10-24T15:00:00",
+        "items": [
+            {
+                "itemNumber": "600631",
+                "quantity": {
+                    "manual": 0,
+                    "automatic": 1,
+                    "headQuarter": 0,
+                    "total": 1
+                },
+                "description": "iPhone 12 mini 64GB Red",
+                "ean": "194252013809"
+            }
+        ],
+        "createdBy": "system",
+        "updatedBy": "system",
+        "totalItemCount": 1
+    }
+}

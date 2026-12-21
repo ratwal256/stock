@@ -1,0 +1,20 @@
+{
+    "trackingId": "64a6a534209fe7df62c4a106c860e93c",
+    "result": "SUCCESS",
+    "message": "Item found",
+    "irisStock": [
+        {
+            "itemNumber": "348357",
+            "description": "YouSee Voice Multi USIM Columbus",
+            "itemCost": 0,
+            "availableStockCount": 8868,
+            "manufacturer": "IRIS SKAFFE DUMMY",
+            "manufacturerItemNumber": "ikke kendt",
+            "ean": "",
+            "availabilityDate": "2023-07-06",
+            "hasAllocation": false,
+            "hasSerialNumber": true,
+            "updatedAt": "2023-07-06T09:00:18.008791"
+        }
+    ]
+}

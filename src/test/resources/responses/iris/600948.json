@@ -1,0 +1,19 @@
+{
+    "trackingId": "63fe03737d362c7e8c5eaa617c6ce89d",
+    "result": "SUCCESS",
+    "message": "Item found",
+    "irisStock": [
+        {
+            "itemNumber": "600948",
+            "description": "Samsung Galaxy S21 Ultra Smart Clear View Cover, black",
+            "itemCost": 170.32,
+            "availableStockCount": 110,
+            "manufacturer": "SAMSUNG ELECTRONICS",
+            "manufacturerItemNumber": "EF-ZG998CBEGEW",
+            "ean": "8806090839344",
+            "hasAllocation": false,
+            "hasSerialNumber": false,
+            "updatedAt": "2023-02-28T06:00:18.614446"
+        }
+    ]
+}

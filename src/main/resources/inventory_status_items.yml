@@ -1,0 +1,164 @@
+databaseChangeLog:
+  - changeSet:
+      id: createInventoryStatusItemTable
+      author: mileg
+      changes:
+        - createTable:
+            tableName: inventory_status_items
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: inventory_status_id
+                  type: bigint
+                  constraints:
+                    nullable: true
+              - column:
+                  name: item_number
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantity
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: counted_quantity
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: serial_type
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: serial_value
+                  type: varchar(50)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: category
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+            foreignKeys:
+              - foreignKey:
+                  name: fk_inventory_status_id
+                  baseColumnNames: inventory_status_id
+                  baseTableName: inventory_status_item
+                  referencedColumnNames: id
+                  referencedTableName: inventory_status
+
+  - changeSet:
+      id: create-inventory-status-sequence
+      author: mileg
+      changes:
+        - createSequence:
+            sequenceName: inventory_status_items_id_seq
+            startValue: 1
+            incrementBy: 1
+            minValue: 1
+
+  - changeSet:
+      id: add_index_to_inventory_status_items_item_number
+      author: mileg
+      changes:
+        - createIndex:
+            indexName: idx_inventory_status_item_number
+            tableName: inventory_status_items
+            columns:
+              - column:
+                  name: item_number
+
+
+  - changeSet:
+      id: add_index_to_inventory_status_items_inventory_status_id
+      author: mileg
+      changes:
+        - createIndex:
+            indexName: idx_inventory_status_inventory_status_id
+            tableName: inventory_status_items
+            columns:
+              - column:
+                  name: inventory_status_id
+
+  - changeSet:
+      id: add-updated-by-to-inventory-status-items
+      author: mileg
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: updated_by
+                  type: varchar(255)
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+            tableName: inventory_status_items
+
+  - changeSet:
+      id: add-adjusted-quantity-to-inventory-status-items
+      author: mileg
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: adjusted_quantity
+                  type: int
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+            tableName: inventory_status_items
+
+  - changeSet:
+      id: add-cost-difference-to-inventory-status-items
+      author: mileg
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: cost_difference
+                  type: FLOAT8
+            tableName: inventory_status_items
+
+  - changeSet:
+      id: add-adjustment-status-to-inventory-status-items
+      author: mileg
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: adjustment_status
+                  type: varchar(50)
+            tableName: inventory_status_items
+
+  - changeSet:
+      id: add-comment-to-inventory-status-items
+      author: mileg
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: comment
+                  type: varchar(255)
+              - column:
+                  name: adjusted_from_status
+                  type: varchar(50)
+            tableName: inventory_status_items
+
+  - changeSet:
+      id: add-serial-value-adjusted-to-inventory-status-items
+      author: mileg
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: serial_value_adjusted
+                  type: boolean
+                  defaultValueBoolean: false
+            tableName: inventory_status_items

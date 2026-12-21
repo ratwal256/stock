@@ -1,0 +1,250 @@
+{
+    "trackingId": "6408ec4e90e96793348f32ee149a78e0",
+    "result": "SUCCESS",
+    "message": "Shipment found",
+    "shipments": [
+        {
+            "storeShipmentId": 1,
+            "trackingNumber": "373501093090440183",
+            "senderWarehouseId": 1,
+            "storeId": 7859,
+            "createdDate": "2023-02-27T12:47:35.8465",
+            "expectedDeliveryDate": "2023-02-27",
+            "items": [
+                {
+                    "id": 1,
+                    "itemNumber": "602152",
+                    "manufacturer": "APPLE DISTRIBUTION I",
+                    "description": "iPhone 14 128GB Midnat",
+                    "productType": "Terminals",
+                    "ean": "194253408161",
+                    "expectedQuantity": 2,
+                    "receivedQuantity": 2,
+                    "expectedSerialDetails": [
+                        {
+                            "type": "IMEI",
+                            "value": "353005116350952"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "350404163114226"
+                        }
+                    ],
+                    "receivedSerialDetails": null,
+                    "serialType": "IMEI"
+                },
+                {
+                    "id": 5,
+                    "itemNumber": "602152",
+                    "manufacturer": "APPLE DISTRIBUTION I",
+                    "description": "iPhone 14 128GB Midnat",
+                    "productType": "Terminals",
+                    "ean": "194253408161",
+                    "expectedQuantity": 2,
+                    "receivedQuantity": 2,
+                    "expectedSerialDetails": [
+                        {
+                            "type": "IMEI",
+                            "value": "353005116350952"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "350404163114226"
+                        }
+                    ],
+                    "receivedSerialDetails": null,
+                    "serialType": "IMEI"
+                },
+                {
+                    "id": 6,
+                    "itemNumber": "602152",
+                    "manufacturer": "APPLE DISTRIBUTION I",
+                    "description": "iPhone 14 128GB Midnat",
+                    "productType": "Terminals",
+                    "ean": "194253408161",
+                    "expectedQuantity": 2,
+                    "receivedQuantity": 2,
+                    "expectedSerialDetails": [
+                        {
+                            "type": "IMEI",
+                            "value": "353005116350952"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "350404163114226"
+                        }
+                    ],
+                    "receivedSerialDetails": null,
+                    "serialType": "IMEI"
+                },
+                {
+                    "id": 7,
+                    "itemNumber": "602152",
+                    "manufacturer": "APPLE DISTRIBUTION I",
+                    "description": "iPhone 14 128GB Midnat",
+                    "productType": "Terminals",
+                    "ean": "194253408161",
+                    "expectedQuantity": 2,
+                    "receivedQuantity": 2,
+                    "expectedSerialDetails": [
+                        {
+                            "type": "IMEI",
+                            "value": "353005116350952"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "350404163114226"
+                        }
+                    ],
+                    "receivedSerialDetails": null,
+                    "serialType": "IMEI"
+                },
+                {
+                    "id": 8,
+                    "itemNumber": "602152",
+                    "manufacturer": "APPLE DISTRIBUTION I",
+                    "description": "iPhone 14 128GB Midnat",
+                    "productType": "Terminals",
+                    "ean": "194253408161",
+                    "expectedQuantity": 2,
+                    "receivedQuantity": 2,
+                    "expectedSerialDetails": [
+                        {
+                            "type": "IMEI",
+                            "value": "353005116350952"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "350404163114226"
+                        }
+                    ],
+                    "receivedSerialDetails": null,
+                    "serialType": "IMEI"
+                },
+                {
+                    "id": 9,
+                    "itemNumber": "602152",
+                    "manufacturer": "APPLE DISTRIBUTION I",
+                    "description": "iPhone 14 128GB Midnat",
+                    "productType": "Terminals",
+                    "ean": "194253408161",
+                    "expectedQuantity": 2,
+                    "receivedQuantity": 2,
+                    "expectedSerialDetails": [
+                        {
+                            "type": "IMEI",
+                            "value": "353005116350952"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "350404163114226"
+                        }
+                    ],
+                    "receivedSerialDetails": null,
+                    "serialType": "IMEI"
+                },
+                {
+                    "id": 2,
+                    "itemNumber": "602231",
+                    "manufacturer": "SAMSUNG ELECTRONICS",
+                    "description": "Samsung Galaxy S21FE 128GB Hvid",
+                    "productType": "Terminals",
+                    "ean": "8806094561821",
+                    "expectedQuantity": 5,
+                    "receivedQuantity": 5,
+                    "expectedSerialDetails": [
+                        {
+                            "type": "IMEI",
+                            "value": "358815103822077"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "354756105614969"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "357330102772332"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "354756107316159"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "354756108619304"
+                        }
+                    ],
+                    "receivedSerialDetails": [
+                        {
+                            "type": "IMEI",
+                            "value": "358815103822077"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "354756105614969"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "357330102772332"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "354756107316159"
+                        },
+                        {
+                            "type": "IMEI",
+                            "value": "354756108619304"
+                        }
+                    ],
+                    "serialType": "IMEI"
+                },
+                {
+                    "id": 3,
+                    "itemNumber": "600948",
+                    "manufacturer": "SAMSUNG ELECTRONICS",
+                    "description": "Samsung Galaxy S21 Ultra Smart Clear View Cover, black",
+                    "productType": "Accessories",
+                    "ean": "8806090839344",
+                    "expectedQuantity": 10,
+                    "receivedQuantity": 10,
+                    "expectedSerialDetails": [],
+                    "receivedSerialDetails": [],
+                    "serialized": false
+                },
+                {
+                    "id": 4,
+                    "itemNumber": "351325",
+                    "manufacturer": "APPLE DISTRIBUTION I",
+                    "description": "Apple Airpods 2. gen.",
+                    "productType": "Accessories",
+                    "ean": "194253345978",
+                    "expectedQuantity": 2,
+                    "receivedQuantity": 2,
+                    "expectedSerialDetails": [
+                        {
+                            "type": "SERIALNO",
+                            "value": "XD325JGK123J"
+                        },
+                        {
+                            "type": "SERIALNO",
+                            "value": "XD3F74GK123J"
+                        }
+                    ],
+                    "receivedSerialDetails": [
+                        {
+                            "type": "SERIALNO",
+                            "value": "XD325JGK123J"
+                        },
+                        {
+                            "type": "SERIALNO",
+                            "value": "XD3F74GK123J"
+                        }
+                    ],
+                    "serialType": "IMEI"
+                }
+            ],
+            "totalExpectedItems": 19,
+            "totalReceivedItems": 19
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+{
+    "trackingId": "654bc6acaef70c6c7ee5a2164e6b0998",
+    "result": "SUCCESS",
+    "message": "Returning current basket",
+    "basket": {
+        "id": 357,
+        "status": "OPEN",
+        "storeId": 7800,
+        "orderTime": "2023-10-24T15:00:00",
+        "items": [],
+        "createdBy": "system",
+        "updatedBy": "system",
+        "totalItemCount": 0
+    }
+}

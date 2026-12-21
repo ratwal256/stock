@@ -1,0 +1,75 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1670234803447-11
+      author: mil (generated)
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_stock_item_details
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: stock_item_id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: detail
+                  type: VARCHAR(25)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: value
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  constraints:
+                    nullable: false
+                  name: updated_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+            tableName: stock_item_details
+
+  - changeSet:
+      id: 1670234803447-16
+      author: mileg
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: stock_item_id
+            baseTableName: stock_item_details
+            constraintName: stock_item_details_item_fk
+            referencedColumnNames: id
+            referencedTableName: stock_items
+            validate: true
+
+  - changeSet:
+      id: add-index-stock_item_id
+      author: mileg
+      changes:
+        - createIndex:
+            indexName: idx_stock_item_details_stock_item
+            tableName: stock_item_details
+            columns:
+              - column:
+                  name: stock_item_id
+
+  - changeSet:
+      id: add-index-value
+      author: mileg
+      changes:
+        - createIndex:
+            indexName: idx_stock_item_details_value
+            tableName: stock_item_details
+            columns:
+              - column:
+                  name: value

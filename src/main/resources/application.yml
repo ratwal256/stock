@@ -1,0 +1,397 @@
+spring:
+  application:
+    name: "stock-service"
+
+  main:
+    allow-bean-definition-overriding: true
+
+  jackson:
+    default-property-inclusion: non_null
+    deserialization:
+      FAIL_ON_UNKNOWN_PROPERTIES: false
+
+  profiles:
+    active: local
+
+  liquibase:
+    change-log: db-changelog.yml
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+  cloud:
+    azure:
+      compatibility-verifier:
+        enabled: false
+
+  mail:
+    default-encoding: UTF-8
+    host: 172.22.150.197
+    protocol: smtp
+    port: 25
+    config:
+      activate:
+        on-profile: local
+    mail_to: gausi@nuuday.dk
+    mail_from: gausi@nuuday.dk
+
+  security:
+    issuers: https://login.microsoftonline.com/e8dcf6e6-3acc-4af9-9cb2-77f688cb688b/v2.0,
+      https://login.microsoftonline.com/85ee6553-7e86-411e-ac41-09c9374b3253/v2.0,
+      https://login.microsoftonline.com/c95a25de-f20a-4216-bc84-99694442c1b5/v2.0,
+      https://sts.windows.net/85ee6553-7e86-411e-ac41-09c9374b3253/,
+      https://sts.windows.net/c95a25de-f20a-4216-bc84-99694442c1b5/
+
+springdoc:
+  swagger-ui:
+    oauth:
+      client-id: a4e6fb2e-8169-482f-8053-3856602f8f05
+      scopes: api://smrbo-api-gateway-dev/default
+
+authorization-url: https://login.microsoftonline.com/e8dcf6e6-3acc-4af9-9cb2-77f688cb688b/oauth2/v2.0/authorize/
+
+swagger:
+  application:
+    description: SMRBO Stock Service
+
+logging:
+  pattern:
+    level: "%5p [%X{traceId:-},%X{spanId:-}]"
+
+iris:
+  update:
+    item:
+      details:
+        cron: "0 0 8 * * *" # Every day at 8:00
+
+return:
+  address:
+    warehouse_1:
+      name: "Nuuday A/S"
+      streets: "Datavej 10D"
+      postalCode: "5220"
+      city: "Odense SØ"
+      country: "DK"
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: local
+    import: optional:configserver:http://localhost:8888
+
+  datasource:
+    url: jdbc:postgresql://10.196.41.5:6432/stock
+    password: ${db-smrbo-shared-dev-password}
+    username: postgres
+    hikari:
+      maximum-pool-size: 10
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+    show-sql: true
+
+  kafka:
+    bootstrap-servers: eventhub-nuuday-smrbo-service-dev.servicebus.windows.net:9093
+    client-id: stock-service
+    template:
+      default-topic: stock
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: PLAIN
+      sasl.jaas.config: org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="${eventhub-nuuday-smrbo-service-dev-primary-connection-string}";
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: dk.nuuday.smrbo.events, dk.nuuday.smrbo.events.*
+
+  cloud:
+    azure:
+      profile:
+        tenant-id: c95a25de-f20a-4216-bc84-99694442c1b5
+      keyvault:
+        secret:
+          property-sources:
+            - name: keyvault
+              endpoint: https://kv-smrbo-dev.vault.azure.net
+
+iris:
+  endpoint: https://iris-service-dev.smrbo.np-nuuazure.dk/
+
+shipping:
+    endpoint: https://shipping-service-dev.smrbo.np-nuuazure.dk/
+
+store:
+  endpoint: https://store-service-dev.smrbo.np-nuuazure.dk/
+
+postnord:
+  endpoint: https://postnord-service-dev.smrbo.np-nuuazure.dk/
+
+accounting:
+  endpoint: https://accounting-service-dev.smrbo.np-nuuazure.dk/
+
+frontend-notifier-service:
+  endpoint: https://nuustock-dev.smrbo.np.nuuazure.dk/socket-service
+
+atlas:
+  container-url: "https://nuuingestdawntst.blob.core.windows.net/nuu-ct-ingest-nuustock-test-westeurope-1"
+  sas-token: "si=writecreate20.54.209.59&sip=20.54.209.59&spr=https&sv=2026-02-06&sr=c&sig=h8P2vtH%2BxinepBVUdUGPy%2BLhjQK3TF3yHLzYFWbwbqU%3D"
+  destination-path: "/home"
+
+data-lake:
+  account-name: "nuuingestdawnprd"
+  file-system-container: "nuu-ct-ingest-nuustock-test-westeurope-1"
+  destination-path: ""
+
+
+management:
+  server:
+    port: 8081
+  info:
+    os:
+      enabled: true
+    git:
+      mode: full
+  metrics:
+    prometheus:
+      enable:
+        jvm: true
+        logback: true
+      web:
+        client:
+          request:
+            autotime:
+              enabled: true
+        server:
+          request:
+            autotime:
+              enabled: true
+      tags:
+        application: ${spring.application.name}
+
+  tracing:
+    sampling:
+      probability: 0.0
+
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: localtest
+    import: optional:configserver:http://localhost:8888
+
+  datasource:
+    url: jdbc:postgresql://10.196.39.148/stock
+    username: postgres
+    password: ${db-oneshop-backoffice-shared-test-password}
+    hikari:
+      maximum-pool-size: 1
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+    show-sql: true
+
+  kafka:
+    bootstrap-servers: evh-nuuday-smrbo-service-test.servicebus.windows.net:9093
+    client-id: stock-service
+    template:
+      default-topic: stock
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: PLAIN
+      sasl.jaas.config: org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="${evh-nuuday-smrbo-service-test-primary-connection-string}";
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: dk.nuuday.smrbo.events, dk.nuuday.smrbo.events.stock
+
+  cloud:
+    azure:
+      profile:
+        tenant-id: c95a25de-f20a-4216-bc84-99694442c1b5
+      keyvault:
+        secret:
+          property-sources:
+            - name: keyvault
+              endpoint: https://kv-oneshop-test.vault.azure.net
+
+iris:
+  endpoint: https://smrbo-iris-service-test.one-shop-backoffice.np-nuuazure.dk/
+
+shipping:
+  endpoint: https://smrbo-shipping-service-test.one-shop-backoffice.np-nuuazure.dk/
+
+store:
+  endpoint: https://smrbo-store-service-test.one-shop-backoffice.np-nuuazure.dk/
+
+postnord:
+  endpoint: https://smrbo-postnord-service-test.one-shop-backoffice.np-nuuazure.dk/
+
+accounting:
+  endpoint: https://smrbo-accounting-service-test.one-shop-backoffice.np-nuuazure.dk/
+
+frontend-notifier-service:
+  endpoint: https://smrbo-frontend-staging.one-shop-backoffice.np-nuuazure.dk/socket-service
+
+management:
+  server:
+    port: 8081
+  info:
+    os:
+      enabled: true
+    git:
+      mode: full
+  metrics:
+    prometheus:
+      enable:
+        jvm: true
+        logback: true
+      web:
+        client:
+          request:
+            autotime:
+              enabled: true
+        server:
+          request:
+            autotime:
+              enabled: true
+      tags:
+        application: ${spring.application.name}
+
+  tracing:
+    sampling:
+      probability: 0.0
+
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: localprod
+    import: optional:configserver:http://localhost:8888
+
+  datasource:
+    url: jdbc:postgresql://10.196.41.132:6432/stock
+    username: postgres
+    password: ${db-smrbo-shared-prod-password}
+    hikari:
+      maximum-pool-size: 1
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+    show-sql: true
+
+  kafka:
+    bootstrap-servers: eventhub-nuuday-smrbo-service-prod.servicebus.windows.net:9093
+    client-id: stock-service
+    template:
+      default-topic: stock
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: PLAIN
+      sasl.jaas.config: org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="${eventhub-nuuday-smrbo-service-prod-primary-connection-string}";
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: dk.nuuday.smrbo.events, dk.nuuday.smrbo.events.*
+
+  cloud:
+    azure:
+      profile:
+        tenant-id: c95a25de-f20a-4216-bc84-99694442c1b5
+      keyvault:
+        secret:
+          property-sources:
+            - name: keyvault
+              endpoint: https://kv-smrbo-prod.vault.azure.net
+
+iris:
+  endpoint: https://iris-service-prod.smrbo.nuuazure.dk/
+
+shipping:
+  endpoint: https://shipping-service-prod.smrbo.nuuazure.dk/
+
+store:
+  endpoint: https://store-service-prod.smrbo.nuuazure.dk/
+
+postnord:
+  endpoint: https://postnord-service-prod.smrbo.nuuazure.dk/
+
+accounting:
+  endpoint: https://accounting-service-prod.smrbo.nuuazure.dk/
+
+frontend-notifier-service:
+  endpoint: https://nuustock-prod.smrbo.np.nuuazure.dk/socket-service
+
+management:
+  server:
+    port: 8081
+  info:
+    os:
+      enabled: true
+    git:
+      mode: full
+  metrics:
+    prometheus:
+      enable:
+        jvm: true
+        logback: true
+      web:
+        client:
+          request:
+            autotime:
+              enabled: true
+        server:
+          request:
+            autotime:
+              enabled: true
+      tags:
+        application: ${spring.application.name}
+
+  tracing:
+    sampling:
+      probability: 0.0
+
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+callback:
+  authentication:
+    "[public-gateway-sit01-bss.non-prod01.ncp.nuuday.nu]":
+      url: ${netcracker-shipping-update-token-endpoint}
+      parameters: ${netcracker-shipping-update-token-parameters}

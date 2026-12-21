@@ -1,0 +1,23 @@
+{
+    "trackingId": "d10c41391df6a9d3",
+    "result": "SUCCESS",
+    "message": "Successfully found matching items.",
+    "availableInStock": [
+        {
+            "itemNumber": "338017",
+            "availableStockCount": 149
+        },
+        {
+            "itemNumber": "339432",
+            "availableStockCount": 37
+        },
+        {
+            "itemNumber": "339433",
+            "availableStockCount": 29
+        },
+        {
+            "itemNumber": "339434",
+            "availableStockCount": 29
+        }
+    ]
+}

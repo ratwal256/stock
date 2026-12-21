@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-ean-override-table
+      author: mil
+      changes:
+        - createTable:
+            tableName: ean_override
+            columns:
+              - column:
+                  name: ean
+                  type: varchar(13)
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: item_number
+                  type: varchar(10)
+                  constraints:
+                    foreignKey:
+                      referenceTable: item_details
+                      referenceColumn: item_number
+              - column:
+                  name: created_by
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_by
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITHOUT TIME ZONE

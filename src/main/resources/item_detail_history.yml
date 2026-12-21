@@ -1,0 +1,72 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-table-item_detail_history
+      author: mileg
+      changes:
+        - createTable:
+            tableName: item_detail_history
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_item_detail_history
+                  name: id
+                  type: bigint
+              - column:
+                  constraints:
+                    nullable: false
+                  name: item_number
+                  type: VARCHAR(10)
+              - column:
+                  name: property
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: old_value
+                  type: varchar(255)
+              - column:
+                  name: new_value
+                  type: varchar(255)
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  name: updated_by
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: add-foreign-key-to-item-detail
+      author: mileg
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: item_number
+            baseTableName: item_detail_history
+            constraintName: item_detail_history_item_number_fk
+            referencedColumnNames: item_number
+            referencedTableName: item_details
+            validate: true
+
+  - changeSet:
+      id: create-item_detail_history-sequence
+      author: mileg
+      changes:
+        - createSequence:
+            sequenceName: item_detail_history_id_seq
+            startValue: 1
+            incrementBy: 1
+            minValue: 1
+
+  - changeSet:
+      id: add_index_to_item_detail_history_item_number
+      author: mileg
+      changes:
+        - createIndex:
+            indexName: idx_item_detail_history_item_number
+            tableName: item_detail_history
+            columns:
+              - column:
+                  name: item_number

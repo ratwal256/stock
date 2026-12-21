@@ -1,0 +1,151 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1670234803447-13
+      author: mil (generated)
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_stock_items
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: added
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  constraints:
+                    nullable: false
+                  name: cost_price
+                  type: numeric(38, 2)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  constraints:
+                    nullable: false
+                  name: current_value
+                  type: numeric(38, 2)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: location
+                  type: VARCHAR(25)
+              - column:
+                  name: removed
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  constraints:
+                    nullable: false
+                  name: sku
+                  type: varchar(50)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: store_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: updated_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+            tableName: stock_items
+
+  - changeSet:
+      id: 1670234803447-14
+      author: mileg
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: store_id
+            indexName: idx_stock_items_store_id
+            tableName: stock_items
+
+  - changeSet:
+      id: 1670234803447-15
+      author: mileg
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: sku
+            indexName: idx_stock_items_sku
+            tableName: stock_items
+
+  - changeSet:
+      id: 1670234803447-17
+      author: mileg
+      changes:
+        - renameColumn:
+            oldColumnName: sku
+            newColumnName: item_number
+            tableName: stock_items
+
+  - changeSet:
+      id: 1670234803447-18
+      author: mileg
+      changes:
+        - createIndex:
+            columns:
+              - column:
+                  name: item_number
+            indexName: idx_stock_items_item_number
+            tableName: stock_items
+
+  - changeSet:
+      id: 1670234803447-17
+      author: anly
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: status
+                  type: varchar(25)
+            tableName: stock_items
+
+  - changeSet:
+      id: drop-index-idx_stock_items_sku
+      author: mileg
+      changes:
+        - dropIndex:
+            indexName: idx_stock_items_sku
+            tableName: stock_items
+
+  - changeSet:
+      id: alter-stock-items-status-column-to-not-null
+      author: mileg
+      changes:
+        - addNotNullConstraint:
+            columnDataType: varchar(25)
+            columnName: status
+            defaultNullValue: 'SELLABLE'
+            tableName: stock_items
+            validate: true
+
+  - changeSet:
+      id: new-column-added
+      author: m104695
+      changes:
+        - addColumn:
+            tableName: stock_items
+            columns:
+              name: financial_current_value
+              type: numeric(38, 2)
+
+  - changeSet:
+      id: new-column-added-shipment-reference
+      author: m104695
+      changes:
+        - addColumn:
+            tableName: stock_items
+            columns:
+              name: shipment_reference
+              type: varchar(100)

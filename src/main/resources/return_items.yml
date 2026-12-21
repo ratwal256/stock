@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_return_items_table
+      author: alyn
+      changes:
+        - createTable:
+            tableName: return_items
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_return_items
+                  name: reference
+                  type: VARCHAR(36)
+              - column:
+                  name: callback_url
+                  type: VARCHAR(255)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+
+
+  - changeSet:
+      id: new-column-added
+      author: m104695
+      changes:
+        - addColumn:
+            tableName: return_items
+            columns:
+              name: root_reference
+              type: VARCHAR(36)

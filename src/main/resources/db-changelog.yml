@@ -1,0 +1,84 @@
+databaseChangeLog:
+  - preConditions:
+      onFail: HALT
+      onError: HALT
+
+  - include:
+      file: reservations.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: reservation_items.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: stock_items.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: stock_item_events.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: stock_item_details.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: item_details.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: item_groups.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: return_items.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: inventory_status.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: inventory_status_item_groups.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: inventory_status_item_numbers.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: inventory_status_users.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: inventory_status_items.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: automatic_replenishment.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: automatic_replenishment_store.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: item_group_store_usage_category.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: item_detail_history.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: store_item_value.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: ean_override.yml
+      relativeToChangelogFile: true
+
+  - include:
+      file: return_item_callback.yml
+      relativeToChangelogFile: true

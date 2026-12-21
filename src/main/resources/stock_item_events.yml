@@ -1,0 +1,134 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1670234803447-12
+      author: mileg
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_stock_item_events
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: stock_item_id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: event
+                  type: VARCHAR(50)
+              - column:
+                  name: key
+                  type: VARCHAR(25)
+              - column:
+                  name: value
+                  type: VARCHAR(255)
+              - column:
+                  name: secondary_key
+                  type: VARCHAR(25)
+              - column:
+                  name: secondary_value
+                  type: VARCHAR(255)
+              - column:
+                  name: created_at
+                  constraints:
+                    nullable: false
+                  type: TIMESTAMP WITHOUT TIME ZONE
+              - column:
+                  constraints:
+                    nullable: false
+                  name: updated_at
+                  type: TIMESTAMP WITHOUT TIME ZONE
+            tableName: stock_item_events
+
+  - changeSet:
+      id: 1670234803447-15
+      author: mileg
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: stock_item_id
+            baseTableName: stock_item_events
+            constraintName: stock_item_event_item_fk
+            referencedColumnNames: id
+            referencedTableName: stock_items
+            validate: true
+
+  - changeSet:
+      id: 1670234803447-16
+      author: anly
+      changes:
+        - addColumn:
+            tableName: stock_item_events
+            columns:
+              - column:
+                  name: store_id
+                  type: INT
+              - column:
+                  name: created_by
+                  type: VARCHAR(255)
+
+  - changeSet:
+      id: add-index-stock_item_id
+      author: mileg
+      changes:
+        - createIndex:
+            indexName: idx_stock_item_events_stock_item
+            tableName: stock_item_events
+            columns:
+              - column:
+                  name: stock_item_id
+
+  - changeSet:
+      id: add-from-and-to-status-columns
+      author: mileg
+      changes:
+        - addColumn:
+            tableName: stock_item_events
+            columns:
+              - column:
+                  name: from_status
+                  type: varchar(25)
+              - column:
+                  name: to_status
+                  type: varchar(25)
+
+  - changeSet:
+      id: add-tertiary_key-tertiary_value-columns
+      author: m107566
+      changes:
+        - addColumn:
+            tableName: stock_item_events
+            columns:
+              - column:
+                  name: tertiary_key
+                  type: varchar(25)
+              - column:
+                  name: tertiary_value
+                  type: varchar(255)
+
+  - changeSet:
+      id: new-column-added-for-atlas
+      author: suraj-koli
+      changes:
+        - addColumn:
+            tableName: stock_item_events
+            columns:
+              name: exported_time_atlas
+              type: TIMESTAMP WITHOUT TIME ZONE
+
+  - changeSet:
+      id: create-stock-items-event-exported_time_atlas-index
+      author: suraj-koli
+      changes:
+        - createIndex:
+            indexName: stock_item_event_exported_time_atlas_idx
+            tableName: stock_item_events
+            columns:
+              - column:
+                  name: exported_time_atlas
